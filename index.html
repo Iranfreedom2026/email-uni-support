@@ -9,15 +9,28 @@
       textarea, input { width: 100%; padding: 10px; margin: 8px 0 16px; }
       button { padding: 12px 16px; font-size: 16px; cursor: pointer; }
       .small { color: #555; font-size: 14px; line-height: 1.4; }
-      .box { background: #f6f6f6; padding: 12px; border-radius: 10px; }
+      .box { background: #f6f6f6; padding: 12px; border-radius: 10px; margin-bottom: 16px; }
+      .recipients { font-family: monospace; font-size: 14px; }
     </style>
   </head>
+
   <body>
     <h2>Send a request for university support</h2>
-    <p class="small box">
-      This page does not send anything automatically.
-      It opens a draft email in your own mail app. You review it and press Send.
-    </p>
+
+    <div class="box small">
+      This page does not send emails automatically.  
+      It opens a draft email in <b>your own email app</b>.  
+      You review it and press <b>Send</b>.
+    </div>
+
+    <div class="box small">
+      <b>Email will be sent to:</b>
+      <div id="recipientsPreview" class="recipients"></div>
+      <p class="small">
+        Note: In the Gmail app, recipients may be hidden.  
+        Tap the small arrow next to “To” to expand and confirm.
+      </p>
+    </div>
 
     <label>Subject</label>
     <input id="subject" value="Request for university support for students and families affected in Iran" />
@@ -32,9 +45,13 @@
 
     <script>
       const toList = [
-        "vpacad@mun.ca",
-        "studentsupport@mun.ca"
+        "advocacy@munsu.ca",
+        "president@mun.ca"
       ];
+
+      // Show recipients clearly on the page
+      document.getElementById("recipientsPreview").textContent =
+        toList.join(", ");
 
       const defaultMsg =
 `Hello,
@@ -59,7 +76,7 @@ Sincerely,
         const name = document.getElementById("name").value.trim();
         let body = document.getElementById("body").value;
 
-        if (name) body += name + "\n";
+        if (name) body += "\n" + name + "\n";
 
         const mailto =
           "mailto:" + encodeURIComponent(toList.join(",")) +
