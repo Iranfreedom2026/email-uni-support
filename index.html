@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email the University</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; }
+      textarea, input { width: 100%; padding: 10px; margin: 8px 0 16px; }
+      button { padding: 12px 16px; font-size: 16px; cursor: pointer; }
+      .small { color: #555; font-size: 14px; line-height: 1.4; }
+      .box { background: #f6f6f6; padding: 12px; border-radius: 10px; }
+    </style>
+  </head>
+  <body>
+    <h2>Send a request for university support</h2>
+    <p class="small box">
+      This page does not send anything automatically.
+      It opens a draft email in your own mail app. You review it and press Send.
+    </p>
+
+    <label>Subject</label>
+    <input id="subject" value="Request for university support for students and families affected in Iran" />
+
+    <label>Your name (optional)</label>
+    <input id="name" placeholder="Your name" />
+
+    <label>Message</label>
+    <textarea id="body" rows="14"></textarea>
+
+    <button id="btn">Open email draft</button>
+
+    <script>
+      const toList = [
+        "vpacad@mun.ca",
+        "studentsupport@mun.ca"
+      ];
+
+      const defaultMsg =
+`Hello,
+
+I am writing to ask the university to acknowledge the situation in Iran and offer clear supports to students and families who are affected.
+
+Requested actions:
+1. A public statement of concern
+2. Academic flexibility and clear accommodations for impacted students
+3. Counselling and support resources, with a clear point of contact
+4. Any emergency funding options or guidance the university can provide
+
+Thank you for your time.
+
+Sincerely,
+`;
+
+      document.getElementById("body").value = defaultMsg;
+
+      document.getElementById("btn").addEventListener("click", () => {
+        const subject = document.getElementById("subject").value.trim();
+        const name = document.getElementById("name").value.trim();
+        let body = document.getElementById("body").value;
+
+        if (name) body += name + "\n";
+
+        const mailto =
+          "mailto:" + encodeURIComponent(toList.join(",")) +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+
+        window.location.href = mailto;
+      });
+    </script>
+  </body>
+</html>
